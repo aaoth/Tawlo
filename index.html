@@ -92,7 +92,52 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: #140d07;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  #rotate-hint {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: #181008;
+    color: #fcd875;
+    font-family: sans-serif;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    gap: 14px;
+  }
+  #rotate-hint .box {
+    border: 2px solid #ecc257;
+    border-radius: 16px;
+    padding: 22px 26px;
+    background: #24170c;
+  }
+  @media (orientation: portrait) and (pointer: coarse) {
+    #rotate-hint { display: flex; }
+  }
+</style>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const el = document.createElement('div');
+    el.id = 'rotate-hint';
+    el.innerHTML = '<div class="box"><div style="font-size:44px;margin-bottom:10px;">↻</div><div style="font-size:20px;font-weight:bold;margin-bottom:6px;">يرجى تدوير الجهاز للوضع الأفقي</div><div style="font-size:14px;color:#faeccc;">Please rotate your device to landscape</div></div>';
+    document.body.appendChild(el);
+  });
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
